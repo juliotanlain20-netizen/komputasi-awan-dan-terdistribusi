@@ -48,7 +48,6 @@ def main():
     for _ in range(TOTAL_REQUESTS):
         t = threading.Thread(target=kirim_request)
         threads.append(t)
-        t.start()
         # TODO 3: batasi jumlah thread aktif bersamaan sesuai CONCURRENCY
         # (mis. dengan semaphore, atau proses batch per CONCURRENCY thread).
         semaphore.acquire()
