@@ -41,6 +41,7 @@ Simulasikan (di laptop, memakai Docker Compose) sebuah arsitektur dengan **Load 
    | Horizontal 3 instance | 100 | 100 | 100 | - | 0 | 1,25s | 240req/s | ±125ms |
    | Horizontal 4 instance | 75 | 75 | 75 | 75 | 0 | 0,82s | 366req/s | ±82ms |
    | Vertical1 instance (2 CPU, 1 GB) | 300 | - | - | - | 0 | 1,92s | 156req/s | ±192ms |
+   
    Throughput = 300 : waktu total.
    Latensi = 30 × waktu total : 300.
 
