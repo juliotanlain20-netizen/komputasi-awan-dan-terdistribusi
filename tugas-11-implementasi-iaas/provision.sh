@@ -18,6 +18,8 @@ log() {
 
 log "Provisioning dimulai - simulasi VM baru menyala"
 
+SERVICE_PORT=8080
+
 # TODO 1: implementasikan skenario otomasi yang kalian pilih di sini.
 # Contoh skenario Backup:
 #   SOURCE_DIR="/data/penting"
@@ -41,7 +43,20 @@ log "Provisioning dimulai - simulasi VM baru menyala"
 #     sleep 30
 #   done
 
-log "TODO: implementasikan skenario otomasi yang dipilih kelompok"
+#   log "TODO: implementasikan skenario otomasi yang dipilih kelompok"
+python3 -m http.server "$SERVICE_PORT" > /dev/null 2>&1 &
+log "Service tiruan dijalankan di port $SERVICE_PORT"
+
+(
+  while true; do
+    if nc -z localhost "$SERVICE_PORT"; then
+      log "HEALTH CHECK: service port $SERVICE_PORT UP"
+    else
+      log "HEALTH CHECK: service port $SERVICE_PORT DOWN - service tidak merespons!"
+    fi
+    sleep 5
+  done
+) &
 
 log "Provisioning selesai"
 
