@@ -3,34 +3,51 @@
 ## Setup Nginx & multi-instance
 - Kendala saat konfigurasi upstream: Awalnya Docker Engine belum berjalan sehingga Docker Compose tidak dapat dijalankan. Setelah Docker Desktop aktif, konfigurasi Nginx berhasil menggunakan upstream dengan tiga backend, kemudian ditambahkan app4 untuk simulasi scale-up. Load Balancer berhasil mendistribusikan request ke seluruh instance
 
-## Hasil Load Test Horizontal (3 instance)
-- Distribusi request per instance: 
- - app1: 100 request
-  - app2: 100 request
-  - app3: 100 request
+## Hasil Load Test Horizontal (3 Instance)
+
+**Distribusi Request per Instance:**
+- app1: 100 request
+- app2: 100 request
+- app3: 100 request
+
+**Hasil Pengujian:**
 - Total request: 300
 - Concurrency: 30
 - Waktu pengujian: 1,25 detik
-- Tidak ditemukan request yang gagal.
+- Request gagal: 0
 
-## Hasil Setelah Scale-up (4 instance)
-- Distribusi request per instance: ...
- - app1: 75 request
-  - app2: 75 request
-  - app3: 75 request
-  - app4: 75 request
+## Hasil Setelah Scale-up (4 Instance)
+
+**Distribusi Request per Instance:**
+- app1: 75 request
+- app2: 75 request
+- app3: 75 request
+- app4: 75 request
+
+**Hasil Pengujian:**
 - Total request: 300
 - Concurrency: 30
 - Waktu pengujian: 0,82 detik
-- Tidak ditemukan request yang gagal.
-## Hasil Vertical Scaling (1 instance besar)
-- Latensi/kegagalan dibanding horizontal: 
-- Konfigurasi resource: 2 CPU dan RAM 1 GB.
-- Distribusi request:
-  - app1: 300 request
-- Waktu pengujian: 1,92 detik.
-- Tidak ditemukan request yang gagal.
-- Dibandingkan horizontal scaling, vertical scaling membutuhkan waktu lebih lama. Pada pengujian ini, horizontal scaling dengan 4 instance memberikan waktu penyelesaian tercepat karena beban dibagi ke beberapa instance.
+- Request gagal: 0
+
+## Hasil Vertical Scaling (1 Instance dengan Resource Lebih Besar)
+
+**Konfigurasi Resource:**
+- CPU: 2 Core
+- RAM: 1 GB
+
+**Distribusi Request:**
+- app1: 300 request
+
+**Hasil Pengujian:**
+- Total request: 300
+- Concurrency: 30
+- Waktu pengujian: 1,92 detik
+- Request gagal: 0
+
+**Perbandingan Hasil:**
+
+Dibandingkan horizontal scaling, vertical scaling membutuhkan waktu pengujian lebih lama. Horizontal scaling dengan 4 instance memberikan waktu penyelesaian tercepat, yaitu 0,82 detik, karena beban request didistribusikan ke beberapa instance.
 
 ## Log Penggunaan AI (Level 2)
 
