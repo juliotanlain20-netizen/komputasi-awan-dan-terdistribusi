@@ -35,8 +35,16 @@ docker run --rm -it foodgo-custom-vm
 ## Analisis yang Wajib Ditulis di `README.md`
 
 1. Jelaskan mengapa skenario ini termasuk **IaaS** (bukan PaaS/SaaS) — kaitkan dengan siapa yang bertanggung jawab mengelola apa (OS, runtime, aplikasi) di model IaaS.
+
+Skenario ini mensimulasikan IaaS karena tim mengelola sendiri lingkungan tempat layanan berjalan. Jika menggunakan VM cloud, penyedia mengurus server fisik dan virtualisasi. Tim bertanggung jawab mengelola OS Ubuntu, memasang runtime Python, serta menjalankan layanan dan skrip pemantauan port 8080. Pada PaaS, OS dan runtime dikelola penyedia, sedangkan tim mengelola aplikasinya. Pada SaaS, penyedia juga mengelola aplikasi sehingga pengguna cukup memakainya.
+
 2. Jelaskan **perbedaan Docker container vs VM sungguhan** (isolasi kernel, overhead, use case mana yang lebih cocok untuk container vs VM) — dan kapan simulasi Docker ini **tidak cukup** merepresentasikan IaaS asli (mis. jika perusahaan butuh kernel Linux custom atau OS berbeda dari host).
+
+Container Docker berbagi kernel dengan host Linux sehingga lebih hemat memori dan lebih cepat dijalankan. VM memiliki kernel sendiri yang terpisah dari host, tetapi membutuhkan lebih banyak memori dan waktu untuk memulai OS. Untuk tugas ini, Docker cukup karena yang diuji adalah kemampuan skrip mendeteksi perubahan status port 8080 dari UP menjadi DOWN. Jika perusahaan perlu menguji kernel Linux yang dimodifikasi atau menjalankan Windows pada host Linux, simulasi container ini tidak cukup. Kebutuhan tersebut lebih cocok ditangani dengan VM.
+
 3. Estimasi kasar: jika ini benar-benar di-deploy ke VM cloud (mis. AWS EC2 t2.micro Free Tier), instance seperti apa yang dibutuhkan dan berapa biayanya jika keluar dari batas free tier?
+
+Untuk satu layanan ringan dan skrip yang memeriksa port setiap lima detik, AWS EC2 t3.micro dengan 2 vCPU dan RAM 1 GiB cukup sebagai pilihan awal. Di wilayah Virginia Utara, tarif Linux On-Demand adalah US$0,0104 per jam. Jika seluruh pemakaian ditagih di luar Free Tier dan VM menyala selama 30 hari penuh, biaya komputasinya sekitar 720 jam × US$0,0104 = US$7,49. Biaya penyimpanan dan jaringan belum termasuk.
 
 ## Struktur Submission
 
