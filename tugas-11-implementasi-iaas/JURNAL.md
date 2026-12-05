@@ -1,7 +1,8 @@
 # Jurnal Proses — Tugas 11
 
 ## Pemilihan skenario otomasi
-- Skenario dipilih & alasan: ...
+- Skenario dipilih & alasan: 
+Kami memilih health check agar tim dapat mengetahui saat layanan internal berhenti menerima koneksi tanpa harus memeriksanya secara manual. Dalam simulasi Docker ini, skrip memeriksa port 8080 milik server Python setiap lima detik dan mencatat hasilnya ke provision.log. Saat server dihentikan, status pada log berubah dari UP menjadi DOWN pada pemeriksaan berikutnya.
 
 ## Kendala saat build/run
 - Pada awal log terdapat baris DOWN
