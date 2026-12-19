@@ -2,6 +2,7 @@
 
 ## Proses audit
 - Pelanggaran yang ditemukan pertama kali vs yang baru ketemu setelah diskusi ulang: ...
+ 
  Temuan awal: Berdasarkan pengujian bad_app.py, ditemukan bahwa aplikasi gagal melakukan pencatatan log karena menggunakan path lokal yang tidak tersedia pada komputer lain, sehingga muncul kesalahan FileNotFoundError, dan informasi kredensial database terlihat pada terminal saat aplikasi dijalankan.
  
  Temuan setelah pemeriksaan ulang: Berdasarkan pemeriksaan kode, ditemukan bahwa kredensial database, API key, dan URL pembayaran masih ditulis secara langsung (hardcoded) di dalam kode program. Selain itu, library requests belum dideklarasikan dengan versi yang terkunci pada aplikasi awal.
