@@ -29,12 +29,20 @@ Semua baris memakai == sehingga versinya terkunci, termasuk dependency turunan d
 
 ## Factor III — Config
 
-**Temuan 1:** [kredensial/endpoint apa yang hardcoded?]
-**Perbaikan 1:** [bagaimana caranya lewat environment variable]
+**Temuan 1:** Pada file bad_app.py, terdapat beberapa konfigurasi yang ditulis secara langsung (hardcoded) di dalam kode program, yaitu DATABASE_URL yang berisi alamat database, username, dan password, PAYMENT_API_KEY yang berisi kunci autentikasi pembayaran, serta alamat API pembayaran https://api.paymentgateway.example.com/v1/notify. Hal ini dapat menimbulkan risiko keamanan karena kredensial tersebut dapat diketahui dan disalahgunakan oleh pihak yang tidak berwenang apabila kode diunggah ke repository publik. Selain itu, ketika aplikasi dipindahkan dari lingkungan pengembangan ke lingkungan produksi, developer harus mengubah konfigurasi secara langsung di dalam kode program.
+**Perbaikan 1:** Pada file fixed_app.py, konfigurasi database, kunci API, dan alamat API pembayaran dipindahkan ke environment variable menggunakan modul os. Konfigurasi tersebut dibaca melalui fungsi ambil_config() menggunakan DATABASE_URL, PAYMENT_API_KEY, dan PAYMENT_API_URL. Apabila salah satu konfigurasi wajib belum tersedia, program akan berhenti dan menampilkan pesan kesalahan yang menunjukkan konfigurasi yang belum diatur. Dengan cara ini, risiko kebocoran kredensial melalui repository dapat dikurangi dan konfigurasi aplikasi dapat disesuaikan dengan lingkungan yang berbeda tanpa harus mengubah kode program.
 
-**Temuan 2:** [path lokal apa yang hardcoded?]
-**Perbaikan 2:** [...]
+**Temuan 2:** Pada file bad_app.py, lokasi penyimpanan file log ditentukan secara langsung menggunakan path /Users/developer-a/foodgo/logs/app.log. Lokasi tersebut bergantung pada struktur direktori komputer developer tertentu sehingga belum tentu tersedia pada komputer lain. Berdasarkan hasil pengujian, aplikasi mengalami kesalahan FileNotFoundError karena direktori yang digunakan untuk menyimpan file log tidak ditemukan. Akibatnya, proses pencatatan log gagal dan program berhenti berjalan.
+**Perbaikan 2:** Pada file fixed_app.py, lokasi penyimpanan file log diatur melalui environment variable LOG_PATH menggunakan os.environ.get("LOG_PATH", "app.log"). Apabila LOG_PATH tidak diatur, aplikasi akan menggunakan app.log sebagai file log bawaan pada direktori kerja saat program dijalankan. Dengan cara ini, aplikasi tidak lagi bergantung pada struktur direktori komputer developer tertentu. Berdasarkan hasil pengujian setelah konfigurasi wajib diatur, aplikasi berhasil dijalankan dan menghasilkan file app.log yang berisi pesan Aplikasi dimulai.
 
 ## Ringkasan Perubahan di `fixed_app.py`
 
 [Daftar singkat semua perubahan dibanding `bad_app.py`]
+1. Menambahkan modul os dan sys untuk membaca konfigurasi dan menghentikan program apabila konfigurasi belum lengkap.
+2. Menambahkan fungsi ambil_config() untuk membaca dan mengelola konfigurasi aplikasi.
+3. Memindahkan konfigurasi database, kunci API, dan alamat API pembayaran ke environment variable.
+4. Menambahkan validasi untuk memastikan seluruh konfigurasi wajib telah tersedia sebelum aplikasi dijalankan.
+5. Mengubah lokasi penyimpanan log menggunakan LOG_PATH dengan nilai bawaan app.log.
+6. Menambahkan parameter config pada fungsi kirim_notifikasi_pembayaran() dan catat_log().
+7. Menambahkan timeout selama 10 detik pada permintaan API pembayaran untuk mencegah waktu tunggu yang terlalu lama.
+8. Menghilangkan tampilan URL database yang mengandung informasi sensitif pada terminal.
