@@ -33,8 +33,55 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 ## Analisis yang Wajib Ditulis di `README.md`
 
 1. Link aplikasi yang aktif + screenshot aplikasi diakses dari browser.
+
+   Jawaban:
+
+
 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
+
+   Jawaban:
+
+   ### Tabel 1: Tanggung Jawab Kami vs Platform (PaaS Render)
+
+   | Aspek | Tanggung jawab kami | Tanggung jawab platform (Render) |
+   |---|---|---|
+   | Hardware, data center, jaringan fisik | - | Ya |
+   | Sistem operasi dan patching keamanan | - | Ya |
+   | Runtime Python | Memilih versi lewat konfigurasi | Menyediakan dan memasang |
+   | Web server dan penerusan request | Memanggil `gunicorn app:app` | Menjalankan dan meneruskan request ke aplikasi |
+   | Port dan jaringan | Membaca variabel `PORT` | Menentukan dan membuka port |
+   | TLS/HTTPS | - | Menyediakan sertifikat otomatis |
+   | Menjalankan ulang saat proses mati | - | Ya |
+   | Kode aplikasi (`app.py`) | Ya | - |
+   | Dependensi (`requirements.txt`) | Menentukan daftar dan versinya | Menginstal saat build |
+   | Keamanan kode, data, dan secret | Ya | - |
+
+   ### Tabel 2: Perbandingan IaaS dan PaaS
+
+   | Aspek | IaaS (Tugas 11) | PaaS Render (Tugas 12) |
+   |---|---|---|
+   | Titik awal | VM kosong | Hanya kode dan `requirements.txt` |
+   | Cara masuk ke server | SSH | Tidak ada, tidak diperlukan |
+   | Cara memasang web server | Instal dan atur Nginx/Apache sendiri | Isi Start Command `gunicorn app:app` |
+   | Cara mendapat HTTPS | Pasang sertifikat sendiri (mis. Certbot) dan perbarui berkala | Otomatis pada URL `onrender.com` |
+   | Cara memperbarui aplikasi | Masuk server, ubah/upload, restart manual | `git push`, platform build dan deploy ulang |
+   | Patching OS | Berkala, oleh kami | Diurus platform |
+   | Kontrol atas lingkungan | Penuh (OS, paket, konfigurasi) | Terbatas pada yang disediakan platform |
+   | Beban operasional | Tinggi | Rendah |
+   | Fleksibilitas library OS khusus | Bebas | Terbatas |
+
+   ### Kaitan dengan Shared Responsibility Model
+
+   Dalam Shared Responsibility Model, penyedia bertanggung jawab atas keamanan dari cloud (infrastruktur yang disediakan), sedangkan pengguna bertanggung jawab atas keamanan di dalam cloud (apa yang dijalankan di atasnya). Batas antara keduanya berbeda sesuai model layanan:
+
+   - Di **IaaS**, penyedia mengurus hardware, jaringan fisik, dan virtualisasi. Mulai dari OS ke atas menjadi tanggung jawab kami, patching OS, instalasi runtime dan web server, konfigurasi port dan firewall, sertifikat TLS, akses SSH, serta memastikan proses tetap berjalan.
+   - Di **PaaS (Render)**, platform juga mengambil alih OS, runtime, web server, port, TLS, dan restart otomatis. Kami tidak lagi mengakses server (tanpa SSH). Tanggung jawab kami hanya kode aplikasi, menentukan library yang dipakai, dan menjaga keamanan data. Server diurus oleh Render.
+
+   Meski begitu, tanggung jawab kami tidak hilang. Kode (`app.py`), daftar dependensi dan versinya (`requirements.txt`), serta pengamanan data dan secret tetap milik kami. Platform menginstal dependensi saat build, tetapi tidak memeriksa apakah library yang kami pilih rentan, dan tidak memperbaiki bug atau kerentanan di kode kami. 
+
 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
+
+   Jawaban:
 
 ## Struktur Submission
 
