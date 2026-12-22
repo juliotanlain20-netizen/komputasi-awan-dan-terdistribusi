@@ -82,7 +82,11 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
 
    Jawaban:
+   Jika aplikasi kami membutuhkan library sistem operasi khusus yang tidak didukung oleh platform PaaS seperti PythonAnywhere, aplikasi dapat gagal dijalankan atau beberapa fiturnya tidak berfungsi. Hal ini terjadi karena kami memiliki keterbatasan akses untuk menginstal paket dan mengubah konfigurasi sistem operasi yang dikelola oleh penyedia layanan.
 
+   Dalam kondisi tersebut, penggunaan kontainer custom lebih tepat apabila kebutuhan aplikasi dapat dipenuhi dengan memasang paket tambahan. Seperti pada Tugas 11, kami menggunakan Ubuntu 22.04 sebagai base image dan menginstal beberapa paket melalui Dockerfile, salah satunya `netcat-openbsd` agar skrip `provision.sh` dapat memeriksa status port 8080 setiap lima detik.
+
+   Namun, apabila aplikasi membutuhkan driver perangkat keras khusus atau modifikasi kernel, penggunaan VM pada IaaS lebih tepat karena VM memiliki kernel sendiri, sedangkan kontainer Docker berbagi kernel dengan host. IaaS memberikan kebebasan yang lebih besar dalam mengatur lingkungan server, tetapi kami juga harus bertanggung jawab atas instalasi, konfigurasi, pemeliharaan, dan pembaruan keamanan sistem operasi.
 ## Struktur Submission
 
 ```
