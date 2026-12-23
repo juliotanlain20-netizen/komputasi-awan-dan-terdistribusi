@@ -10,7 +10,8 @@
 1. Link aplikasi yang aktif + screenshot aplikasi diakses dari browser.
 
    Jawaban:
-
+   - Halaman utama: https://juliotan.pythonanywhere.com/
+   - Health check: https://juliotan.pythonanywhere.com/health
 
 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
 
@@ -62,4 +63,31 @@
    Dalam kondisi tersebut, penggunaan kontainer custom lebih tepat apabila kebutuhan aplikasi dapat dipenuhi dengan memasang paket tambahan. Seperti pada Tugas 11, kami menggunakan Ubuntu 22.04 sebagai base image dan menginstal beberapa paket melalui Dockerfile, salah satunya `netcat-openbsd` agar skrip `provision.sh` dapat memeriksa status port 8080 setiap lima detik.
 
    Namun, apabila aplikasi membutuhkan driver perangkat keras khusus atau modifikasi kernel, penggunaan VM pada IaaS lebih tepat karena VM memiliki kernel sendiri, sedangkan kontainer Docker berbagi kernel dengan host. IaaS memberikan kebebasan yang lebih besar dalam mengatur lingkungan server, tetapi kami juga harus bertanggung jawab atas instalasi, konfigurasi, pemeliharaan, dan pembaruan keamanan sistem operasi.
+
 ## Struktur Submission
+
+```
+tugas-12-implementasi-paas/
+├── README.md      # Link aplikasi aktif + analisis
+├── JURNAL.md       # Kendala saat deploy (error build, dsb)
+├── app/
+│   ├── app.py
+│   └── requirements.txt
+└── bukti/          # Screenshot aplikasi live + dashboard platform PaaS
+```
+
+## Rubrik Penilaian (Tugas 12)
+
+| Komponen | Bobot | Kriteria |
+|---|---|---|
+| Aplikasi berhasil di-deploy & aktif | 40% | Link diakses dosen/asisten dan benar-benar berfungsi saat penilaian |
+| Analisis tanggung jawab PaaS vs IaaS | 30% | Perbandingan konkret, bukan definisi umum |
+| Bukti proses deploy | 15% | Screenshot dashboard platform, log build |
+| Proses & kontribusi kelompok | 15% | `JURNAL.md`, commit history |
+
+## Batasan Penggunaan AI (Level 2)
+
+Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — lihat [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Boleh bertanya ke AI langkah umum deploy ke platform PaaS untuk orientasi awal; **tidak boleh** meminta AI menuliskan isi `# TODO` di `app/app.py` atau menuliskan analisis akhir tanggung jawab PaaS vs IaaS. Catat pemakaian AI di "Log Penggunaan AI" pada `JURNAL.md`.
+
+- Karena hasil akhirnya adalah link publik yang bisa dicek langsung, dosen/asisten akan mengakses aplikasi kalian **secara langsung saat penilaian** — pastikan tetap aktif (tidak di-sleep karena tidak dipakai lama, atau kalian tahu cara membangunkannya) sampai jadwal penilaian selesai.
+- `JURNAL.md` wajib mencatat langkah konfigurasi apa saja yang dilakukan di dashboard platform (bukan cuma "klik deploy") beserta screenshot tiap langkah penting di `bukti/`.
